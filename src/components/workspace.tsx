@@ -54,11 +54,15 @@ export default function Workspace(ctx: Context) {
   );
 }
 
+import Detail from "./detail";
 import Overview from "./overview";
 import Records from "./records";
 import { Request } from "./request";
 
 function Content(ctx: Context) {
+  if (ctx.id) {
+    return <Detail {...ctx} />;
+  }
   if (ctx.page === "request" && ctx.role === "patient") {
     return <Request />;
   }
