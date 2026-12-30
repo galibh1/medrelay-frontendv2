@@ -269,7 +269,9 @@ em {
   padding: 12px;
 }
 .marker small {
-  font: 800 28px Manrope, sans-serif;
+  font:
+    800 28px Manrope,
+    sans-serif;
   color: #c3cbda;
   letter-spacing: -0.05em;
 }
@@ -709,7 +711,9 @@ textarea:focus {
 }
 .activity h2 span {
   margin-left: auto;
-  font: 700 14px DM, sans-serif;
+  font:
+    700 14px DM,
+    sans-serif;
   padding: 5px 10px;
   background: #eef3f9;
   border-radius: 20px;
@@ -808,5 +812,236 @@ textarea:focus {
   }
   .access-form h1 {
     font-size: 30px;
+  }
+}
+
+/* MedRelay authentication redesign */
+
+.access.wrap.section {
+  display: block;
+  width: min(480px, calc(100% - 36px));
+  margin: clamp(28px, 5vw, 64px) auto;
+  padding: 0;
+  background: #fff;
+  border: 1px solid #e3e8ef;
+  border-radius: 24px;
+  box-shadow:
+    0 2px 5px rgba(15, 23, 42, 0.025),
+    0 18px 60px rgba(15, 23, 42, 0.065);
+  overflow: hidden;
+}
+
+body:has(.access) {
+  background: radial-gradient(ellipse at 50% 5%, #e9eff9 0%, transparent 58%), #f7f9fc;
+}
+
+.access .access-form {
+  padding: 36px 40px 30px;
+}
+
+.auth-symbol {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 18px;
+  border-radius: 15px;
+  color: white;
+  background: linear-gradient(145deg, #ef3549, #c9152b);
+  box-shadow: 0 7px 18px rgba(220, 38, 58, 0.18);
+}
+
+.access .access-form h1 {
+  text-align: center;
+  font-size: clamp(27px, 3vw, 32px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -1.3px;
+  color: #101c32;
+  margin: 0 0 9px;
+}
+
+.access .access-form > p {
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #68778e;
+  margin: 0 0 22px;
+}
+
+.access .access-form form {
+  display: grid;
+  gap: 13px;
+  margin-top: 22px;
+}
+
+.access .access-form form label {
+  display: block;
+  margin: 0;
+  color: #24324a;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.access .access-form form input {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  margin: 6px 0 0;
+  padding: 11px 14px;
+  border: 1px solid #d8e0ea;
+  border-radius: 11px;
+  background: #fbfcfe;
+  font-size: 16px;
+  font-weight: 400;
+  color: #172337;
+  transition: all 180ms ease;
+}
+
+.access .access-form form input:hover {
+  border-color: #aebed2;
+}
+
+.access .access-form form input:focus {
+  outline: none;
+  border-color: #d92339;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(217, 35, 57, 0.08);
+}
+
+.access .access-form form .btn {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 6px;
+  border-radius: 11px;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 5px 12px rgba(217, 35, 57, 0.15);
+}
+
+.access .access-form form .btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 7px 18px rgba(217, 35, 57, 0.22);
+}
+
+.auth-navigation {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #edf0f5;
+  text-align: center;
+}
+
+.auth-navigation p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #65738a;
+}
+
+.auth-navigation p + p {
+  margin-top: 12px;
+}
+
+.auth-navigation a {
+  color: #c51d32;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.auth-navigation a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.auth-recovery {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.access .access-form > p.mt-6 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #748197;
+}
+
+.access .access-form > p.mt-6::before,
+.access .access-form > p.mt-6::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: #e4e9f0;
+}
+
+.access .demos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.access .demos .btn {
+  min-width: 0;
+  padding: 14px 6px;
+  gap: 7px;
+  border-radius: 12px;
+  border: 1px solid #e1e7ef;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.access .demos .btn:hover {
+  background: #fff5f6;
+  border-color: #f3b6bf;
+  transform: translateY(-2px);
+}
+
+.access .demos svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 1.75;
+}
+
+@media (max-width: 540px) {
+  .access.wrap.section {
+    margin: 22px auto;
+    border-radius: 19px;
+  }
+
+  .access .access-form {
+    padding: 27px 22px 24px;
+  }
+
+  .access .access-form h1 {
+    font-size: 27px;
+  }
+
+  .auth-symbol {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 15px;
+  }
+
+  .access .demos {
+    gap: 7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .access *,
+  .access *::before,
+  .access *::after {
+    transition: none;
   }
 }
