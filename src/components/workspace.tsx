@@ -56,8 +56,12 @@ export default function Workspace(ctx: Context) {
 
 import Overview from "./overview";
 import Records from "./records";
+import { Request } from "./request";
 
 function Content(ctx: Context) {
+  if (ctx.page === "request" && ctx.role === "patient") {
+    return <Request />;
+  }
   if (!ctx.page) {
     return <Overview role={ctx.role} me={ctx.me} />;
   }
