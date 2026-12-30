@@ -1,4 +1,4 @@
-import { Activity, ArrowRight, CirclePlay, Phone } from "lucide-react";
+import { Activity, ArrowRight, CirclePlay } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Answers, Services, Start, Steps } from "@/components/guide";
@@ -17,7 +17,7 @@ export default function Home() {
         <div className="wrap">
           <div className="intro">
             <div className="kicker">
-              <Activity size={18} /> Ambulance dispatch simulator
+              <Activity size={18} /> Emergency Ambulance Dispatch
             </div>
             <h1>
               Every second
@@ -32,21 +32,17 @@ export default function Home() {
                 Request ambulance <ArrowRight size={19} />
               </Link>
               <Link className="btn ghost" href="/login">
-                <CirclePlay size={19} /> Try a demo
+                <CirclePlay size={19} /> How it works
               </Link>
             </div>
+            <small style={{ display: "block", marginTop: 16, color: "#cbd5e1", fontSize: 13 }}>
+              Practice platform · No real ambulance dispatch
+            </small>
           </div>
         </div>
       </section>
-      <div className="notice">
-        <div className="wrap">
-          <Phone size={16} />
-          <span>
-            Simulation only. For real emergencies in Bangladesh, <a href="tel:999">call 999</a>.
-          </span>
-        </div>
-      </div>
-      <section className="wrap chapter">
+
+      <section id="how-it-works" className="wrap chapter">
         <span className="tag">How it works</span>
         <h2>From pickup to handoff</h2>
         <Steps />

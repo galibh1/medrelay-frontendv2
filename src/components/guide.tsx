@@ -81,8 +81,8 @@ export function Services() {
 }
 const answers = [
   [
-    "Can I book a real ambulance?",
-    "No. MedRelay is a coursework simulation. For a real emergency in Bangladesh, call 999.",
+    "How can I book an ambulance?",
+    "Sign in to your patient account and select Request ambulance. Enter your pickup location, provide the required details and submit your request. You can monitor your request status and follow trip updates directly from your dashboard.",
   ],
   [
     "How do I follow a request?",
@@ -113,11 +113,11 @@ export function Start() {
   return (
     <div className="start">
       <div>
-        <h2>Explore the dispatch system</h2>
-        <p>Try the patient, driver or administrator workspace.</p>
+        <h2>How MedRelay works</h2>
+        <p>Discover how to request an ambulance, track your journey and manage your trip.</p>
       </div>
-      <Link href="/login" className="btn">
-        Try a demo <ArrowUpRight size={18} />
+      <Link href="/#how-it-works" className="btn">
+        How it works <ArrowUpRight size={18} />
       </Link>
     </div>
   );
