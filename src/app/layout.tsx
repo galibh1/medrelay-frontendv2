@@ -28,10 +28,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   <Link href="/contact">Contact</Link>
                 </div>
               </div>
-              <div className="footline">
-                Coursework simulation only. For real emergencies in Bangladesh call{" "}
-                <a href="tel:999">999</a>.
-              </div>
+              <div className="footline">© 2026 MedRelay. All rights reserved.</div>
             </div>
           </footer>
         </Providers>
