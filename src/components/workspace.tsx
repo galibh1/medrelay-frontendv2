@@ -54,13 +54,24 @@ export default function Workspace(ctx: Context) {
   );
 }
 
-function Content({ role, me }: Context) {
+import Overview from "./overview";
+import Records from "./records";
+
+function Content(ctx: Context) {
+  if (!ctx.page) {
+    return <Overview role={ctx.role} me={ctx.me} />;
+  }
+
+  if (ctx.role === "patient" && !ctx.id && ["emergencies", "trips"].includes(ctx.page)) {
+    return <Records {...ctx} />;
+  }
+
   return (
     <section className="panel">
-      <h2>Welcome, {me.name}</h2>
-      <p className="mt-3">Manage your account and access your {role} workspace.</p>
-      <a href={`/${role}/profile`} className="btn mt-5">
-        Manage profile
+      <h2>Workspace</h2>
+      <p className="mt-3">This section is currently being prepared.</p>
+      <a href={`/${ctx.role}`} className="btn mt-5">
+        Back to dashboard
       </a>
     </section>
   );
