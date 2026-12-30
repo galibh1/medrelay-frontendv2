@@ -24,7 +24,13 @@ export function enter(r: Row) {
     next?.startsWith(`${base}/`) && /^\/[a-z0-9/-]+$/i.test(next) && !next.includes("//") ? next : base,
   );
 }
-export default function Account({ mode }: { mode: string }) {
+export default function Account({
+  mode,
+  switchMode,
+}: {
+  mode: string;
+  switchMode?: (next: "login" | "register") => void;
+}) {
   const [title, keys] = forms[mode];
   const [busy, set] = useState(false);
   return (
@@ -105,7 +111,20 @@ export default function Account({ mode }: { mode: string }) {
         <div className="auth-navigation">
           {mode === "register" && (
             <p>
-              Already have an account? <Link href="/login">Sign in</Link>
+              Already have an account?{" "}
+              <Link
+                href="/login"
+                onNavigate={
+                  switchMode
+                    ? (event) => {
+                        event.preventDefault();
+                        switchMode("login");
+                      }
+                    : undefined
+                }
+              >
+                Sign in
+              </Link>
             </p>
           )}
 
@@ -116,7 +135,20 @@ export default function Account({ mode }: { mode: string }) {
                 <Link href="/verify-email">Verify email</Link>
               </div>
               <p>
-                New to MedRelay? <Link href="/register">Create an account</Link>
+                New to MedRelay?{" "}
+                <Link
+                  href="/register"
+                  onNavigate={
+                    switchMode
+                      ? (event) => {
+                          event.preventDefault();
+                          switchMode("register");
+                        }
+                      : undefined
+                  }
+                >
+                  Create an account
+                </Link>
               </p>
             </>
           )}
@@ -141,7 +173,19 @@ export default function Account({ mode }: { mode: string }) {
 
           {mode !== "login" && mode !== "register" && (
             <p>
-              <Link href="/login">← Back to sign in</Link>
+              <Link
+                href="/login"
+                onNavigate={
+                  switchMode
+                    ? (event) => {
+                        event.preventDefault();
+                        switchMode("login");
+                      }
+                    : undefined
+                }
+              >
+                ← Back to sign in
+              </Link>
             </p>
           )}
         </div>

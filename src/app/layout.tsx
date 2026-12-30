@@ -1,5 +1,6 @@
 import "./globals.css";
 import "./design.css";
+import "./preview.css";
 import { Activity } from "lucide-react";
 import Link from "next/link";
 import { Providers } from "@/components/providers";

@@ -3,9 +3,10 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Activity, ArrowUpRight, LayoutDashboard, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Toaster } from "sonner";
 import { create } from "zustand";
+import Account from "./account";
 
 const useNav = create<{ open: boolean; set: (open: boolean) => void }>((set) => ({
   open: false,
@@ -17,6 +18,24 @@ export function Providers({ children }: { children: React.ReactNode }) {
   );
   const { open, set } = useNav(),
     path = usePathname();
+  const [mode, show] = useState<"login" | "register" | null>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const priorPath = useRef(path);
+  useEffect(() => {
+    if (priorPath.current !== path) dialog.current?.close();
+    priorPath.current = path;
+  }, [path]);
+  useEffect(() => {
+    if (!mode) return;
+    const el = dialog.current;
+    if (!el) return;
+    el.showModal();
+    el.scrollTop = 0;
+    el.querySelector("input")?.focus({ preventScroll: true });
+    const close = () => el.close();
+    window.addEventListener("popstate", close);
+    return () => window.removeEventListener("popstate", close);
+  }, [mode]);
   const area = path.match(/^\/(patient|driver|admin)(?:\/|$)/)?.[1];
   return (
     <QueryClientProvider client={client}>
@@ -28,13 +47,15 @@ export function Providers({ children }: { children: React.ReactNode }) {
           </Link>
           {!area && (
             <nav className={open ? "open" : ""}>
-              {["Home", "Services", "About", "FAQ", "Contact"].map((x) => (
+              {["Home", "Services", "How it works", "About", "FAQ", "Contact"].map((x) => (
                 <Link
                   aria-current={
                     path === (x === "Home" ? "/" : `/${x.toLowerCase()}`) ? "page" : undefined
                   }
                   key={x}
-                  href={x === "Home" ? "/" : `/${x.toLowerCase()}`}
+                  href={
+                    x === "How it works" ? "/#how-it-works" : x === "Home" ? "/" : `/${x.toLowerCase()}`
+                  }
                   onClick={() => set(false)}
                 >
                   {x}
@@ -51,11 +72,26 @@ export function Providers({ children }: { children: React.ReactNode }) {
             ) : (
               <>
                 {" "}
-                <Link href="/login" onClick={() => set(false)}>
+                <Link
+                  href="/login"
+                  onNavigate={(event) => {
+                    event.preventDefault();
+                    set(false);
+                    show("login");
+                  }}
+                >
                   Sign in
                 </Link>
-                <Link className="btn hidden sm:inline-flex" href="/register">
-                  Register <ArrowUpRight size={16} />
+                <Link
+                  className="btn join"
+                  href="/register"
+                  onNavigate={(event) => {
+                    event.preventDefault();
+                    set(false);
+                    show("register");
+                  }}
+                >
+                  Create account <ArrowUpRight size={16} />
                 </Link>
                 <button
                   className="md:hidden"
@@ -72,7 +108,38 @@ export function Providers({ children }: { children: React.ReactNode }) {
         </div>
       </header>
       {children}
-      <Toaster richColors />
+      {mode ? (
+        <dialog
+          className="accessModal"
+          ref={dialog}
+          aria-label={mode === "login" ? "Sign in" : "Create account"}
+          onClose={() => show(null)}
+          onPointerDown={(event) => {
+            const box = event.currentTarget.getBoundingClientRect();
+            if (
+              event.target === event.currentTarget &&
+              (event.clientX < box.left ||
+                event.clientX > box.right ||
+                event.clientY < box.top ||
+                event.clientY > box.bottom)
+            )
+              event.currentTarget.close();
+          }}
+        >
+          <button
+            className="dismiss"
+            type="button"
+            aria-label="Close"
+            onClick={() => dialog.current?.close()}
+          >
+            <X size={19} />
+          </button>
+          <Account key={mode} mode={mode} switchMode={show} />
+          <Toaster richColors />
+        </dialog>
+      ) : (
+        <Toaster richColors />
+      )}
     </QueryClientProvider>
   );
 }

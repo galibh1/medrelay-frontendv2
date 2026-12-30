@@ -1,44 +1,43 @@
-import { Activity, ArrowRight, CirclePlay } from "lucide-react";
-import Image from "next/image";
+import { Activity, ArrowRight, ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { Answers, Services, Start, Steps } from "@/components/guide";
+import SampleTrip from "@/components/sample-trip";
+
 export default function Home() {
   return (
     <div className="home">
       <section className="mast">
-        <Image
-          className="response"
-          src="/response.webp"
-          alt=""
-          fill
-          preload
-          sizes="(max-width: 760px) 100vw, 65vw"
-        />
         <div className="wrap">
           <div className="intro">
             <div className="kicker">
-              <Activity size={18} /> Emergency Ambulance Dispatch
+              <Activity size={18} />
+              Emergency Ambulance Dispatch
             </div>
+
             <h1>
               Every second
               <br />
               <em>matters.</em>
             </h1>
+
             <p>
-              Request an ambulance, follow your crew’s progress and track the journey to the hospital.
+              Request a pickup and follow every update, from crew assignment to arrival at the hospital.
             </p>
+
             <div className="row">
               <Link className="btn" href="/patient/request">
                 Request ambulance <ArrowRight size={19} />
               </Link>
-              <Link className="btn ghost" href="/login">
-                <CirclePlay size={19} /> How it works
+
+              <Link className="btn ghost" href="#how-it-works">
+                How it works <ChevronDown size={17} />
               </Link>
             </div>
-            <small style={{ display: "block", marginTop: 16, color: "#cbd5e1", fontSize: 13 }}>
-              Practice platform · No real ambulance dispatch
-            </small>
+
+            <small>Practice platform · No real ambulance dispatch</small>
           </div>
+
+          <SampleTrip />
         </div>
       </section>
 
