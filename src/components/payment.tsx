@@ -1,4 +1,5 @@
 "use client";
+import Skeleton from "./skeleton";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -54,7 +55,7 @@ function Bill({ id }: { id: string }) {
   return (
     <div>
       <Link href={`/patient/trips/${id}`}>Trip {id.slice(0, 8)} ↗</Link>
-      {q.data ? <Invoice trip={q.data.data} patient /> : <p>{q.error?.message || "Loading invoice…"}</p>}
+      {q.data ? <Invoice trip={q.data.data} patient /> : q.error ? <p>{q.error.message}</p> : <Skeleton view="invoice" />}
     </div>
   );
 }
@@ -72,7 +73,7 @@ export function Bills() {
       <p>Invoices from completed trips · Page {index}</p>
       {q.error?.message ||
         (q.isPending
-          ? "Loading…"
+          ? <Skeleton view="records" />
           : !q.data?.data.length
             ? "No completed trips here."
             : q.data.data.map((t) => <Bill key={t.id} id={String(t.id)} />))}

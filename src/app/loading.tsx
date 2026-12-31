@@ -1,8 +1,9 @@
+import Skeleton from "@/components/skeleton";
+
 export default function Loading() {
   return (
-    <section className="wrap section animate-pulse" aria-busy="true">
-      <p>Loading MedRelay…</p>
-      <div className="panel h-48" />
+    <section className="wrap section">
+      <Skeleton view="page" />
     </section>
   );
 }

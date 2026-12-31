@@ -1,4 +1,5 @@
 "use client";
+import Skeleton from "./skeleton";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useState } from "react";
@@ -62,7 +63,7 @@ export default function Detail({ role, page, id }: Context) {
         {q.error.message} <Button onClick={done}>Retry</Button>
       </p>
     );
-  if (!q.data) return <p>Loading case…</p>;
+  if (!q.data) return <Skeleton view="details" />;
   const r = q.data.data;
   const stage = stages.indexOf(String(r.status)),
     next = stages[stage + 1];

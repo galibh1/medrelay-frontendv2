@@ -1,4 +1,5 @@
 "use client";
+import Skeleton from "./skeleton";
 
 import { useQuery } from "@tanstack/react-query";
 import { Ambulance, ArrowRight, ClipboardList, Inbox, MapPin, RadioTower, Route } from "lucide-react";
@@ -18,7 +19,7 @@ function Activity({ path, href, title }: { path: string; href: string; title: st
       </h2>
       {q.error?.message ||
         (!q.data ? (
-          "Loading…"
+          <Skeleton view="activity" />
         ) : !q.data.data.length ? (
           <div className="empty">
             <Inbox />
@@ -63,7 +64,7 @@ export default function Overview({ role, me }: { role: Role; me: Row }) {
         </div>
         {stats.error?.message ||
           (!stats.data ? (
-            "Loading operations…"
+            <Skeleton view="statistics" />
           ) : (
             <div className="cards stats">
               {Object.entries(stats.data.data).map(([name, rows]) => (

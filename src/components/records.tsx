@@ -1,4 +1,5 @@
 "use client";
+import Skeleton from "./skeleton";
 import { useQuery } from "@tanstack/react-query";
 import { format } from "date-fns";
 import Link from "next/link";
@@ -182,7 +183,7 @@ export default function Records(ctx: Context) {
         </Button>
       </form>
       {q.isPending ? (
-        <div className="panel animate-pulse">Loading records…</div>
+        <Skeleton view="records" />
       ) : q.error ? (
         <p role="alert">
           {q.error.message}{" "}
