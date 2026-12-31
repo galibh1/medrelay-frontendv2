@@ -55,11 +55,21 @@ export default function Workspace(ctx: Context) {
 }
 
 import Detail from "./detail";
+import { Availability } from "./operations";
 import Overview from "./overview";
 import Records from "./records";
 import { Request } from "./request";
 
 function Content(ctx: Context) {
+  if (ctx.role === "driver" && !ctx.id) {
+    if (ctx.page === "availability") {
+      return <Availability {...ctx} />;
+    }
+
+    if (["assignments", "trips"].includes(ctx.page)) {
+      return <Records {...ctx} />;
+    }
+  }
   if (ctx.id) {
     return <Detail {...ctx} />;
   }
