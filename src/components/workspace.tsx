@@ -61,6 +61,9 @@ import Records from "./records";
 import { Request } from "./request";
 
 function Content(ctx: Context) {
+  if (ctx.role === "admin" && ctx.page && !ctx.id) {
+    return <Records {...ctx} />;
+  }
   if (ctx.role === "driver" && !ctx.id) {
     if (ctx.page === "availability") {
       return <Availability {...ctx} />;
