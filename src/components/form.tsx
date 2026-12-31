@@ -4,6 +4,7 @@ import { useId } from "react";
 import { toast } from "sonner";
 import { z } from "zod";
 import { api, type Row } from "@/lib/api";
+import LocationPicker from "./location-picker";
 import { Button } from "./ui/button";
 export type Values = Record<string, string>;
 export const label = (x: string) =>
@@ -84,7 +85,11 @@ function Fields({
                         );
           const check = s.safeParse(v);
           if (!check.success) {
-            toast.error(`${label(key)} — ${check.error.issues[0].message}`);
+            toast.error(
+              ["latitude", "longitude"].includes(key)
+                ? "Choose a location on the map, use GPS or enter valid coordinates."
+                : `${label(key)} — ${check.error.issues[0].message}`,
+            );
             return;
           }
           payload[key] = key === "isActive" ? v === "true" : check.data;
@@ -114,67 +119,67 @@ function Fields({
         void form.handleSubmit();
       }}
     >
-      {keys.map((k) => (
-        <form.Field key={k} name={k}>
-          {(field) => {
-            const props = {
-              id: prefix + k,
-              value: field.state.value,
-              onChange: (
-                e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
-              ) => field.handleChange(e.target.value),
-              required: k !== "requiredType",
-            };
-            return (
-              <label htmlFor={prefix + k}>
-                {label(k)}
-                {k === "requiredType" ? " (optional)" : ""}
-                {options[k] ? (
-                  <select {...props}>
-                    <option value="">Choose…</option>
-                    {options[k].map((o) => (
-                      <option key={o} value={o}>
-                        {o}
-                      </option>
-                    ))}
-                  </select>
-                ) : k === "description" ? (
-                  <textarea {...props} />
-                ) : (
-                  <input
-                    {...props}
-                    type={/password/i.test(k) ? "password" : k === "email" ? "email" : "text"}
-                    autoComplete={
-                      k === "email"
-                        ? "email"
-                        : /password/i.test(k)
-                          ? path === "auth/login" || k === "currentPassword"
-                            ? "current-password"
-                            : "new-password"
-                          : "off"
-                    }
-                  />
-                )}
-              </label>
-            );
-          }}
-        </form.Field>
-      ))}
+      {keys
+        .filter((k) => k !== "latitude" && k !== "longitude")
+        .map((k) => (
+          <form.Field key={k} name={k}>
+            {(field) => {
+              const props = {
+                id: prefix + k,
+                value: field.state.value,
+                onChange: (
+                  e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
+                ) => field.handleChange(e.target.value),
+                required: k !== "requiredType",
+              };
+              return (
+                <label htmlFor={prefix + k}>
+                  {label(k)}
+                  {k === "requiredType" ? " (optional)" : ""}
+                  {options[k] ? (
+                    <select {...props}>
+                      <option value="">Choose…</option>
+                      {options[k].map((o) => (
+                        <option key={o} value={o}>
+                          {o}
+                        </option>
+                      ))}
+                    </select>
+                  ) : k === "description" ? (
+                    <textarea {...props} />
+                  ) : (
+                    <input
+                      {...props}
+                      type={/password/i.test(k) ? "password" : k === "email" ? "email" : "text"}
+                      autoComplete={
+                        k === "email"
+                          ? "email"
+                          : /password/i.test(k)
+                            ? path === "auth/login" || k === "currentPassword"
+                              ? "current-password"
+                              : "new-password"
+                            : "off"
+                      }
+                    />
+                  )}
+                </label>
+              );
+            }}
+          </form.Field>
+        ))}
       {keys.includes("latitude") && (
-        <Button
-          secondary
-          onClick={() =>
-            navigator.geolocation?.getCurrentPosition(
-              (p) => {
-                form.setFieldValue("latitude", String(p.coords.latitude));
-                form.setFieldValue("longitude", String(p.coords.longitude));
-              },
-              () => toast.error("Enter coordinates manually."),
-            )
-          }
-        >
-          Use my location
-        </Button>
+        <form.Subscribe selector={(s) => s.values}>
+          {(values) => (
+            <LocationPicker
+              latitude={values.latitude}
+              longitude={values.longitude}
+              onChange={(lat, lng) => {
+                form.setFieldValue("latitude", lat);
+                form.setFieldValue("longitude", lng);
+              }}
+            />
+          )}
+        </form.Subscribe>
       )}
       <form.Subscribe selector={(s) => s.isSubmitting}>
         {(busy) => (

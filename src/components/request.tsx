@@ -1,11 +1,11 @@
 "use client";
 import { useForm } from "@tanstack/react-form";
 import { useState } from "react";
-import { toast } from "sonner";
 import { z } from "zod";
 import { createStore, useStore } from "zustand";
 import { api } from "@/lib/api";
 import { label } from "./form";
+import LocationPicker from "./location-picker";
 import { Button } from "./ui/button";
 
 const coordinate = (max: number) =>
@@ -42,7 +42,11 @@ export function Request() {
       const result = [pickup, details, pickup.extend(details.shape)][step].safeParse(value);
       if (!result.success) {
         const e = result.error.issues[0];
-        setError(`${label(e.path.join(" "))} — ${e.message}`);
+        setError(
+          ["latitude", "longitude"].includes(String(e.path[0]))
+            ? "Choose a location on the map, use GPS or enter valid coordinates."
+            : `${label(e.path.join(" "))} — ${e.message}`,
+        );
         return;
       }
       if (step !== 2) {
@@ -78,7 +82,7 @@ export function Request() {
         }}
       >
         {(Object.keys(fields) as (keyof typeof fields)[]).map((k, i) =>
-          step === 2 || Math.floor(i / 3) === step ? (
+          step === 2 || (Math.floor(i / 3) === step && k !== "latitude" && k !== "longitude") ? (
             <form.Field key={k} name={k}>
               {(field) => {
                 const props = {
@@ -115,27 +119,19 @@ export function Request() {
           ) : null,
         )}
         {step === 0 && (
-          <Button
-            secondary
-            onClick={() => {
-              if (!navigator.geolocation) {
-                setError("Enter coordinates manually.");
-                return;
-              }
-              navigator.geolocation.getCurrentPosition(
-                (p) => {
-                  if (store.getState().step !== 0) return;
-                  form.setFieldValue("latitude", String(p.coords.latitude));
-                  form.setFieldValue("longitude", String(p.coords.longitude));
-                  toast.success("Coordinates added. Enter the street address separately.");
-                },
-                () => setError("Location unavailable. Type your coordinates manually."),
-                { timeout: 8000 },
-              );
-            }}
-          >
-            Use my current location
-          </Button>
+          <form.Subscribe selector={(s) => s.values}>
+            {(values) => (
+              <LocationPicker
+                latitude={values.latitude}
+                longitude={values.longitude}
+                onChange={(lat, lng) => {
+                  form.setFieldValue("latitude", lat);
+                  form.setFieldValue("longitude", lng);
+                  setError("");
+                }}
+              />
+            )}
+          </form.Subscribe>
         )}
         {error && (
           <p className="text-red-700" role="alert">
