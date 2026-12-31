@@ -27,7 +27,7 @@ async function handle(req: NextRequest, ctx: { params: Promise<{ path: string[] 
     return reply("Unsupported route", 404);
   if (
     path.toLowerCase().startsWith("auth/") &&
-    !/^auth\/(login|logout|register|verify-email|resend-verification|forgot-password|reset-password|session|demo\/(patient|driver|admin))$/.test(
+    !/^auth\/(login|logout|register|verify-email|resend-verification|forgot-password|reset-password|session|demo\/(patient|driver))$/.test(
       path,
     )
   )

@@ -1,10 +1,10 @@
 "use client";
-import { Ambulance, ShieldCheck, UserRound } from "lucide-react";
+import { Ambulance, UserRound } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { toast } from "sonner";
 import type { Row } from "@/lib/api";
-import { api, roles } from "@/lib/api";
+import { api } from "@/lib/api";
 import { Form } from "./form";
 import { Button } from "./ui/button";
 
@@ -74,39 +74,30 @@ export default function Account({
           }
         />
         {mode === "login" && (
-          <>
-            <p className="mt-6">Explore a demo workspace</p>
-            <div className="demos">
-              {roles.map((role) => (
-                <Button
-                  key={role}
-                  disabled={busy}
-                  secondary
-                  onClick={async () => {
-                    set(true);
-                    try {
-                      enter((await api(`auth/demo/${role}`, {})).data);
-                    } catch (e) {
-                      toast.error((e as Error).message);
-                      set(false);
-                    }
-                  }}
-                >
-                  {role === "driver" ? (
-                    <Ambulance />
-                  ) : role === "admin" ? (
-                    <ShieldCheck />
-                  ) : (
-                    <UserRound />
-                  )}
-                  <span>
-                    <span className="sr-only">Login as </span>
-                    {role}
-                  </span>
-                </Button>
-              ))}
-            </div>
-          </>
+          <div className="demos">
+            {(["patient", "driver"] as const).map((role) => (
+              <Button
+                key={role}
+                disabled={busy}
+                secondary
+                onClick={async () => {
+                  set(true);
+                  try {
+                    enter((await api(`auth/demo/${role}`, {})).data);
+                  } catch (e) {
+                    toast.error((e as Error).message);
+                    set(false);
+                  }
+                }}
+              >
+                {role === "driver" ? <Ambulance /> : <UserRound />}
+                <span>
+                  <span className="sr-only">Demo login as </span>
+                  {role}
+                </span>
+              </Button>
+            ))}
+          </div>
         )}
         <div className="auth-navigation">
           {mode === "register" && (
