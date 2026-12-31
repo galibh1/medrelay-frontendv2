@@ -19,7 +19,7 @@ export function Invoice({ trip, patient }: { trip: Row; patient: boolean }) {
       const url = new URL(String(data.checkoutUrl));
       if (
         url.origin !== "https://checkout.stripe.com" ||
-        !url.pathname.startsWith("/c/pay/cs_test_") ||
+        !["/c/pay/cs_test_", "/g/pay/cs_test_"].some((prefix) => url.pathname.startsWith(prefix)) ||
         !z.uuid().safeParse(data.paymentId).success ||
         data.invoiceId !== inv?.id ||
         data.amountMinor !== inv?.amountMinor
