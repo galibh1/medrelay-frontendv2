@@ -57,10 +57,15 @@ export default function Workspace(ctx: Context) {
 import Detail from "./detail";
 import { Availability } from "./operations";
 import Overview from "./overview";
+import { Bills } from "./payment";
 import Records from "./records";
 import { Request } from "./request";
 
 function Content(ctx: Context) {
+  if (ctx.role === "patient" && ctx.page === "payments" && !ctx.id) {
+    return <Bills />;
+  }
+
   if (ctx.role === "admin" && ctx.page && !ctx.id) {
     return <Records {...ctx} />;
   }
