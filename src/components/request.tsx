@@ -63,14 +63,15 @@ export function Request() {
     },
   });
   return (
-    <section className="panel">
-      <div className="row mb-6">
+    <section className="panel booking" data-step={step}>
+      <ol aria-label="Request progress" className="progress-track">
         {["Pickup", "Emergency", "Review"].map((name, i) => (
-          <span key={name} className={step === i ? "pill" : "text-slate-500"}>
-            {i + 1} · {name}
-          </span>
+          <li key={name} aria-current={step === i ? "step" : undefined} data-done={step > i}>
+            <b>{step > i ? "✓" : i + 1}</b>
+            {name}
+          </li>
         ))}
-      </div>
+      </ol>
       <h3>
         {["Where should the crew arrive?", "What support is needed?", "Confirm this simulation"][step]}
       </h3>
@@ -93,7 +94,7 @@ export function Request() {
                   ) => field.handleChange(e.target.value),
                 };
                 return step === 2 ? (
-                  <div>
+                  <div className="review-field">
                     <strong>{label(k)}</strong>
                     <p>{props.value || "Any eligible type"}</p>
                   </div>
@@ -110,7 +111,16 @@ export function Request() {
                     ) : k === "description" ? (
                       <textarea {...props} />
                     ) : (
-                      <input {...props} required />
+                      <input
+                        {...props}
+                        placeholder={
+                          k === "pickupAddress"
+                            ? "Street, building or nearby landmark"
+                            : "Contact number"
+                        }
+                        type={k === "contactNumber" ? "tel" : "text"}
+                        required
+                      />
                     )}
                   </label>
                 );
@@ -140,7 +150,7 @@ export function Request() {
         )}
         <form.Subscribe selector={(s) => s.isSubmitting}>
           {(busy) => (
-            <div className="row mt-6">
+            <div className="row booking-actions">
               {step > 0 && (
                 <Button
                   secondary

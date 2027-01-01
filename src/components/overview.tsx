@@ -70,28 +70,31 @@ export default function Overview({ role, me }: { role: Role; me: Row }) {
               {Object.entries(stats.data.data).map(([name, rows]) => (
                 <section key={name} className="panel">
                   <h3>
-                    {label(name)} · {rows.reduce((total, x) => total + (x._count || 0), 0)}
+                    {label(name)}{" "}
+                    <strong>{rows.reduce((total, x) => total + (x._count || 0), 0)}</strong>
                   </h3>
                   {!rows.length ? (
                     <p>No activity yet</p>
                   ) : (
                     <>
-                      <ResponsiveContainer width="100%" height={135}>
+                      <ResponsiveContainer width="100%" height={86}>
                         <BarChart data={rows}>
                           <XAxis dataKey="status" hide />
-                          <YAxis width={30} allowDecimals={false} />
+                          <YAxis hide allowDecimals={false} />
                           <Tooltip />
                           <Bar
+                            maxBarSize={42}
                             dataKey="_count"
                             name="Records"
                             fill={name === "emergencies" ? "#dd233c" : "#356ab4"}
-                            radius={5}
+                            radius={[5, 5, 0, 0]}
                           />
                         </BarChart>
                       </ResponsiveContainer>
                       {rows.map((x) => (
-                        <p key={x.status}>
-                          {x.status} · {x._count}{" "}
+                        <p key={x.status + "-" + x.currency}>
+                          <span>{x.status?.replaceAll("_", " ")}</span>
+                          <strong>{x._count}</strong>{" "}
                           {name === "payments" &&
                             x.status === "PAID" &&
                             money({ currency: x.currency, amountMinor: x._sum?.amountMinor })}

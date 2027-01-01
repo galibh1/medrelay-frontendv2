@@ -86,11 +86,11 @@ export default async function Page({ params }: { params: Promise<{ role: string;
         </div>
       </aside>
       <div>
-        <span className="tag">{role} workspace</span>
+        <span className="tag">MedRelay / {role}</span>
         <h1>
           {id
             ? `${names[page]} / ${id.slice(0, 8)}`
-            : names[page] || `Welcome, ${me.name?.split(" ")[0]}`}
+            : names[page] || `${role[0].toUpperCase()}${role.slice(1)} overview`}
         </h1>
         <Suspense fallback="Loading workspace…">
           <Workspace key={slug.join("/")} {...{ role, page, id, me }} />

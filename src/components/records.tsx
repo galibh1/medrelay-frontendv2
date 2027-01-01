@@ -2,6 +2,7 @@
 import Skeleton from "./skeleton";
 import { useQuery } from "@tanstack/react-query";
 import { format } from "date-fns";
+import { ArrowRight, MapPin, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef } from "react";
@@ -35,7 +36,15 @@ export const money = (r: Row) =>
     : new Intl.NumberFormat("en-US", { style: "currency", currency: r.currency || "USD" }).format(
         r.amountMinor / 100,
       );
-export function Summary({ r, compact }: { r: Row; compact?: boolean }) {
+export function Summary({
+  r,
+  compact,
+  detailsHref,
+}: {
+  r: Row;
+  compact?: boolean;
+  detailsHref?: string;
+}) {
   const time = r.createdAt || r.assignedAt;
   return (
     <>
@@ -77,10 +86,28 @@ export function Summary({ r, compact }: { r: Row; compact?: boolean }) {
           .filter(Boolean)
           .join(" · ")}
       </p>
-      {!compact && r.latitude != null && r.longitude != null && (
-        <a href={`https://maps.google.com/?q=${r.latitude},${r.longitude}`} className="underline">
-          View coordinates ↗
-        </a>
+      {!compact && (detailsHref || (r.latitude != null && r.longitude != null)) && (
+        <div className="flex flex-wrap items-center gap-3 border-t border-slate-200 pt-4 max-sm:flex-col max-sm:items-stretch">
+          {r.latitude != null && r.longitude != null && (
+            <a
+              href={`https://maps.google.com/?q=${r.latitude},${r.longitude}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+            >
+              <MapPin size={17} aria-hidden="true" /> View coordinates{" "}
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+          )}
+          {detailsHref && (
+            <Link
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#112943] px-4 text-sm font-semibold text-white hover:bg-[#204467]"
+              href={detailsHref}
+            >
+              View details <ArrowRight size={17} aria-hidden="true" />
+            </Link>
+          )}
+        </div>
       )}
     </>
   );
@@ -199,13 +226,15 @@ export default function Records(ctx: Context) {
           )}
           {q.data.data.map((r) => (
             <article key={r.id || r.userId} className="panel">
-              <Summary r={r} />
+              <Summary
+                r={r}
+                detailsHref={
+                  ["emergencies", "assignments", "trips"].includes(page)
+                    ? `${pathname}/${r.id}`
+                    : undefined
+                }
+              />
               {role === "admin" && <Manage page={page} r={r} />}
-              {["emergencies", "assignments", "trips"].includes(page) && (
-                <Link className="btn secondary" href={`${pathname}/${r.id}`}>
-                  View details →
-                </Link>
-              )}
             </article>
           ))}
           <div className="row">

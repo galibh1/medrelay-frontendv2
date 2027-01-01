@@ -114,7 +114,7 @@ export default function LocationPicker({ latitude, longitude, onChange }: Props)
     );
   }
   return (
-    <div className="my-5 grid min-w-0 gap-3">
+    <div className="geo-picker my-5 grid min-w-0 gap-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Button secondary disabled={waiting} onClick={locate}>
           <LocateFixed size={17} />
