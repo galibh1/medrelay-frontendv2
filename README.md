@@ -14,7 +14,15 @@ The platform supports emergency requests, location-based ambulance matching, tri
 | Frontend Repository | [GitHub](https://github.com/galibh1/medrelay-frontendv2) |
 | Backend Repository | [GitHub](https://github.com/galibh1/medrelay-backend) |
 | Backend API | [Live Server](https://medrelay-backend.vercel.app) |
-| API Documentation | [Postman](https://www.postman.com/galib-8590481/workspace/medrelay-public-api-documentation/collection/44251777-7866ac2c-9506-4d86-8899-df09322aedff) |
+| API Documentation | [Postman](https://www.postman.com/galib-8590481/medrelay-public-api-documentation/documentation/44251777-7866ac2c-9506-4d86-8899-df09322aedff) |
+
+[Backend health](https://medrelay-backend.vercel.app/api/v1/health) · [Sign in](https://medrelay-frontendv2.vercel.app/login)
+
+## Quick evaluation
+
+Use three browser profiles so the roles keep separate sessions. Open **Sign in** and choose the Patient and Driver demo buttons in different profiles. Use the email and password form for the administrator. Keep the evaluator password private.
+
+Use fictional information throughout. A test record created against the hosted API may be visible to other demo users. For a real emergency in Bangladesh, call 999.
 
 ## Key Features
 
@@ -23,7 +31,7 @@ The platform supports emergency requests, location-based ambulance matching, tri
 - Patient registration and authentication
 - Email verification and password recovery
 - Multi-step emergency request form
-- GPS-based pickup location selection
+- Pickup selection by map pin, browser location or manual coordinates
 - Emergency request history
 - Trip progress and status timeline
 - Invoice management
@@ -67,6 +75,8 @@ The platform supports emergency requests, location-based ambulance matching, tri
 | TanStack Form | Form management |
 | Zustand | Client-side state management |
 | Zod | Input validation |
+| Base UI | Accessible button primitives |
+| Leaflet and OpenStreetMap | Interactive pickup and position maps |
 | Recharts | Dashboard analytics |
 | Lucide React | Interface icons |
 | Sonner | Toast notifications |
@@ -81,6 +91,13 @@ The platform supports emergency requests, location-based ambulance matching, tri
 - Upstash Redis
 - Stripe Sandbox
 - Vercel
+
+## Architecture
+
+1. The App Router renders public pages and role workspaces. `src/proxy.ts` checks for session cookies before protected navigation. The server page in `src/app/[role]/[[...slug]]/page.tsx` checks the current user and role.
+2. Client components use TanStack Query for remote data. The request wizard uses TanStack Form, Zod and Zustand. Emergency filters and sorting are stored in the URL. Administrative lists also support search where available.
+3. The browser calls same-origin `/api` routes. The Next.js handler in `src/app/api/[...path]/route.ts` forwards allowed calls to Express and handles HTTP-only cookies. The backend enforces permissions and stores operational records.
+4. The patient follows a hosted Stripe test checkout. On return, MedRelay checks the payment through the backend. The redirect alone does not establish that the invoice is paid.
 
 ## Application Workflow
 
@@ -159,6 +176,8 @@ Open [http://localhost:3000](http://localhost:3000).
 ### Production Build
 
 ```bash
+npm run typecheck
+npm run lint
 npm run build
 npm start
 ```
@@ -254,7 +273,17 @@ The frontend and backend are deployed separately on Vercel.
 
 To deploy the frontend, import the GitHub repository into Vercel, configure the required environment variables and deploy the main branch.
 
-The backend must be configured with the correct frontend payment return origin for Stripe Checkout redirects.
+Set the frontend project’s `API_URL` to the API base including `/api/v1`. Set the four demo variables above on the server for the two shortcuts. Redeploy after changing environment variables. Never prefix credentials with `NEXT_PUBLIC_`.
+
+For the hosted backend, set `CLIENT_URL` and `PAYMENT_RETURN_ORIGIN` to `https://medrelay-frontendv2.vercel.app` and `SERVER_URL` to `https://medrelay-backend.vercel.app`. Configure Stripe test secrets only on the backend. After deployment, test both `/payment/success` and `/payment/cancel`.
+
+## Known limitations and recovery
+
+- The administrator signs in manually. Only Patient and Driver have public demo buttons.
+- Browser location requires permission. If unavailable, place a pin or expand **Enter coordinates manually**. Map tiles require network access.
+- If no crew appears, update the demo driver's position, check availability and ambulance type, then refresh distances.
+- If a request times out, check **Emergencies** before resubmitting. If checkout is interrupted, check **Payments** and the matching trip before retrying. The original tab holds the last checkout reference.
+- This simulation uses polling on selected lists. Updates can take several seconds.
 
 ## Author
 
